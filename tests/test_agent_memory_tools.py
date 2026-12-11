@@ -8,6 +8,7 @@ import json
 import sys
 import types
 import unittest
+from unittest.mock import Mock
 from unittest.mock import patch
 
 import memory
@@ -35,6 +36,7 @@ class AgentMemoryToolTests(unittest.TestCase):
         with patch.dict(sys.modules, self.module_stubs):
             sys.modules.pop("agent", None)
             self.agent = importlib.import_module("agent")
+        self.agent.chat_history[:] = [self.agent.chat_history[0]]
 
     def tearDown(self):
         sys.modules.pop("agent", None)
