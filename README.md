@@ -1,5 +1,7 @@
 # LARVA 🧠
 
+[![Memory unit tests](https://github.com/Suhas056/LARVA/actions/workflows/python-tests.yml/badge.svg)](https://github.com/Suhas056/LARVA/actions/workflows/python-tests.yml)
+
 **A local-first personal AI assistant for Windows, built with Python and Ollama.**
 
 LARVA is an ongoing personal assistant project that combines local language-model interaction with practical desktop tools, voice input/output, web search, and persistent user-controlled memory.
@@ -69,7 +71,7 @@ The project is organized into focused Python modules:
    Windows PowerShell:
 
    ```powershell
-   .\.venv\Scripts\Activate.ps1
+   .\\.venv\\Scripts\\Activate.ps1
    ```
 
 3. Install dependencies:
@@ -89,6 +91,16 @@ The project is organized into focused Python modules:
    ```bash
    python agent.py
    ```
+
+## Tests
+
+The memory module has automated unit tests in `tests/`. Run them locally with:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+GitHub Actions runs this command automatically on pushes and pull requests. The status badge at the top links to the workflow's run history. A green badge means the latest displayed workflow run passed; a red badge means it failed; a grey badge can mean no run has completed yet.
 
 ## Memory and Privacy
 
