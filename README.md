@@ -150,7 +150,7 @@ The current config uses `qwen3:8b`, wake-word model `hey_jarvis`, and speech lan
 
 ## Roadmap Ideas
 
-- Expand automated test coverage from memory operations to agent/tool routing
+- Expand automated test coverage to website, web-search, and voice-boundary behaviors
 - Add a clear permission/confirmation layer for potentially disruptive desktop actions
 - Improve cross-platform support and installation ergonomics
 - Document a demo workflow with screenshots or a short video
