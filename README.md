@@ -92,6 +92,26 @@ The project is organized into focused Python modules:
    python agent.py
    ```
 
+## Demo Walkthrough
+
+After setup and launching `python agent.py`, try these example commands in the assistant's text/command interface:
+
+| Try saying/typing | What it demonstrates |
+|---|---|
+| `Open Notepad` | Application detection and launching |
+| `Remember that I prefer Java for DSA` | Explicitly saving a user-requested memory |
+| `What do you remember about Java?` | Searching saved memories |
+| `List my saved memories` | Listing persistent memory entries |
+| `Forget memory 1` | Deleting a specific memory by its ID (use an ID returned by LARVA) |
+| `Take a screenshot` | Explicit screenshot capture; LARVA returns the saved local path |
+| `Search the web for the latest Python release` | Invoking the web-search tool for external/current information |
+
+These are example prompts for exercising the implemented tools, not screenshots or a claim that each command has been manually demo-tested on every machine. App availability, audio hardware, network access, and local configuration affect results.
+
+### Voice and privacy note
+
+The wake-word detector is configured for **Hey Jarvis**. Speech-to-text currently calls Google's `recognize_google` service, so voice transcription sends recorded command audio to Google for recognition; the assistant's Ollama chat model may run locally, but the complete voice path is not offline.
+
 ## Tests
 
 The memory module has automated unit tests in `tests/`. Run them locally with:
