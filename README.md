@@ -1,0 +1,132 @@
+# LARVA 🧠
+
+**A local-first personal AI assistant for Windows, built with Python and Ollama.**
+
+LARVA is an ongoing personal assistant project that combines local language-model interaction with practical desktop tools, voice input/output, web search, and persistent user-controlled memory.
+
+## Features
+
+- **Local LLM chat** using Ollama (configured for `qwen3:8b`)
+- **Desktop app launching** with aliases and fuzzy name matching
+- **Voice interaction** using microphone input, speech recognition, wake-word detection, and text-to-speech
+- **Web search** for requests that need current or external information
+- **Website opening** when explicitly requested
+- **Screenshot capture** on explicit user command
+- **Persistent SQLite memory** with save, search, list, and delete operations
+- **Tool-calling workflow** with a bounded tool-call loop
+
+## Architecture
+
+The project is organized into focused Python modules:
+
+| Module | Responsibility |
+|---|---|
+| `agent.py` | Main assistant loop, conversation/tool orchestration, and memory tool wrappers |
+| `config.py` | Model, voice, wake-word, and matching configuration |
+| `app_launcher.py` | Application discovery/opening and fuzzy matching |
+| `find_apps.py` | Application-related discovery utilities |
+| `voice.py` | Microphone capture, speech recognition, and wake-word detection |
+| `speech_output.py` | Speech output |
+| `memory.py` | SQLite-backed persistent memory |
+| `web_search.py` | Web-search integration |
+| `website_tools.py` | Explicit website-opening behavior |
+| `system_tools.py` | Screenshot command detection and capture |
+
+## Tech Stack
+
+- Python
+- Ollama — configured model: `qwen3:8b`
+- SQLite
+- SpeechRecognition, sounddevice, NumPy
+- openWakeWord
+- pyttsx3
+- ddgs
+- Pillow
+
+## Requirements
+
+- Windows desktop (the assistant's system prompt and app-launching workflow target Windows)
+- Python installed
+- [Ollama](https://ollama.com/) installed and running
+- The configured model pulled locally
+- Microphone and audio dependencies for voice features
+
+## Setup
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Suhas056/LARVA.git
+   cd LARVA
+   ```
+
+2. Create and activate a virtual environment:
+
+   ```bash
+   python -m venv .venv
+   ```
+
+   Windows PowerShell:
+
+   ```powershell
+   .\.venv\Scripts\Activate.ps1
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Ensure Ollama is running and download the configured model:
+
+   ```bash
+   ollama pull qwen3:8b
+   ```
+
+5. Start the assistant using the project's entry point:
+
+   ```bash
+   python agent.py
+   ```
+
+## Memory and Privacy
+
+LARVA's memory is implemented with SQLite. On Windows, the database is stored under the user's `LOCALAPPDATA/LARVA/memory.db`; on other platforms, it falls back to `~/.larva/memory.db`.
+
+The assistant's system instructions say to save memories only when explicitly asked, and provide tools to search, list, and delete saved memories. Local model use does not by itself guarantee that every dependency or web-search interaction is offline; web search is an external feature.
+
+## Configuration
+
+Edit `config.py` to adjust:
+
+- Ollama model name
+- Wake-word model and threshold
+- Speech language and audio timing thresholds
+- Fuzzy application matching thresholds
+
+The current config uses `qwen3:8b`, wake-word model `hey_jarvis`, and speech language `en-IN`.
+
+## Current Status / Limitations
+
+- This is a personal project under active development, not a production-ready assistant.
+- Voice and microphone features depend on local audio-device and package setup.
+- App launching is Windows-oriented.
+- Wake-word configuration currently specifies **“Hey Jarvis”**; update the model/config if you want a different wake phrase.
+- Search requires an internet connection.
+- The assistant's screenshot tool captures a local image path; its agent instructions indicate the image content is not passed to the LLM or an external service.
+
+## Roadmap Ideas
+
+- Add automated tests for tool routing and memory operations
+- Add a clear permission/confirmation layer for potentially disruptive desktop actions
+- Improve cross-platform support and installation ergonomics
+- Document a demo workflow with screenshots or a short video
+
+## Author
+
+[**Suhas056**](https://github.com/Suhas056)
+
+---
+
+*Built as a learning project exploring local LLMs, Python tooling, voice interfaces, and persistent assistant memory.*
