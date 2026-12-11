@@ -114,7 +114,7 @@ The wake-word detector is configured for **Hey Jarvis**. Speech-to-text currentl
 
 ## Tests
 
-The memory module has automated unit tests in `tests/`. Run them locally with:
+The SQLite memory store and agent-facing memory tool wrappers have automated unit tests in `tests/`. These tests stub external voice/model/search integrations, so they do not require a microphone, live Ollama instance, or network access. Run them locally with:
 
 ```bash
 python -m unittest discover -s tests -v
